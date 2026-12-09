@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event Manager AI</title>
+  <meta name="description" content="Three AI agents plan your event: a schedule, a budget split and a checklist, with built-in error checking.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <h1>Event Manager AI</h1>
+    <p>Tell us about your event. Three AI agents will plan it: the <strong>Mastermind</strong> assigns the work, the <strong>Workhorse</strong> does it, and the <strong>Devil&rsquo;s Advocate</strong> checks it for mistakes.</p>
+  </header>
+
+  <main id="main">
+    <form id="plan-form" novalidate>
+      <h2 id="form-title">Event details</h2>
+
+      <div class="field">
+        <label for="eventType">Event type</label>
+        <input id="eventType" name="eventType" type="text" list="event-types" required minlength="2" maxlength="60" autocomplete="off" aria-describedby="err-eventType">
+        <datalist id="event-types">
+          <option value="Wedding"></option>
+          <option value="Birthday party"></option>
+          <option value="Corporate conference"></option>
+          <option value="Baby shower"></option>
+          <option value="Farewell party"></option>
+          <option value="Workshop"></option>
+        </datalist>
+        <p class="error" id="err-eventType"></p>
+      </div>
+
+      <div class="field">
+        <label for="date">Event date</label>
+        <input id="date" name="date" type="date" required aria-describedby="err-date">
+        <p class="error" id="err-date"></p>
+      </div>
+
+      <div class="field">
+        <label for="budget">Total budget (&#8377;)</label>
+        <input id="budget" name="budget" type="number" inputmode="numeric" min="1000" max="1000000000" step="1" required aria-describedby="err-budget">
+        <p class="error" id="err-budget"></p>
+      </div>
+
+      <div class="field">
+        <label for="guests">Number of guests</label>
+        <input id="guests" name="guests" type="number" inputmode="numeric" min="1" max="10000" step="1" required aria-describedby="err-guests">
+        <p class="error" id="err-guests"></p>
+      </div>
+
+      <button type="submit" id="submit">Plan my event</button>
+    </form>
+
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <section id="results" hidden tabindex="-1" aria-labelledby="results-title">
+      <h2 id="results-title">Your event plan</h2>
+      <p id="notice" class="notice" hidden></p>
+      <p id="summary"></p>
+      <p id="stats" class="stats"></p>
+
+      <h3>What the agents did</h3>
+      <ol id="log" class="log"></ol>
+
+      <div id="unresolved-box" hidden>
+        <h3>Still needs your attention</h3>
+        <ul id="unresolved"></ul>
+      </div>
+
+      <h3>Event-day schedule</h3>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Event-day schedule</caption>
+          <thead><tr><th scope="col">Time</th><th scope="col">Activity</th><th scope="col">Notes</th></tr></thead>
+          <tbody id="schedule"></tbody>
+        </table>
+      </div>
+
+      <h3>Budget split</h3>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Budget split by category</caption>
+          <thead><tr><th scope="col">Category</th><th scope="col">Amount</th><th scope="col">Share</th><th scope="col">Notes</th></tr></thead>
+          <tbody id="budget-rows"></tbody>
+          <tfoot><tr><th scope="row">Total</th><td id="budget-total"></td><td></td><td></td></tr></tfoot>
+        </table>
+      </div>
+
+      <h3>Preparation checklist</h3>
+      <ul id="checklist" class="checklist"></ul>
+
+      <button type="button" id="print" class="secondary">Print or save as PDF</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built for PromptWars &times; Syntax Squad. Plans are suggestions; real prices vary by vendor.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
