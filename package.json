@@ -1,0 +1,20 @@
+{
+  "name": "event-manager-ai",
+  "version": "1.0.0",
+  "description": "Three AI agents (Mastermind, Workhorse, Devil's Advocate) plan an event: schedule, budget split and checklist.",
+  "private": true,
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0"
+  }
+}
